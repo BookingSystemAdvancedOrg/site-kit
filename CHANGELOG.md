@@ -4,6 +4,50 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.8.0 (2026-11-29)
+
+- Catering never shows a price per dish or per guest (D4): not on the rows,
+  not in the dish popup (`DishSheet.priceText` is now optional; without it
+  no price line), not in the cart, the request or the offer. The guest sees
+  dishes with portions (packages in guests, and the percent when split), fee
+  lines of their own (Leveransavgift, Rengöringsavgift) and three totals:
+  Pris exkl. moms, Moms and Totalt inkl. moms; a discount reads "Mängdrabatt
+  10 % på maten ingår" and stands first, right under the dishes, never among
+  the fee rows. On phones (up to 560 px) a catering dish row keeps a fixed
+  88 px column for portions or percent, so the field never covers the dish
+  text or allergens (world.css gives `.dish` two columns under 480 px).
+  `cateringApi` types follow the server: no `pricePerPortion`,
+  `pricePerGuest`, `unitPrice`, `subtotal` or `discount`; new `totalExVat`,
+  `cleaningTrays`, `cleaningFeePerTray`, `GuestOffer`.
+- Fördela mängden (valfritt), off by default: each chosen dish gets a whole
+  percent, "Kvar att fördela" (aria-live), a Fördela resten helper, "≈ n
+  portioner" per dish and the sum checked at the field before sending
+  (`split: true`, `{dishId, percent}` without quantity); server errors with
+  `field: "split"` land on the percent fields.
+- Leverans: step 2 is "2. Leverans" with a Leverans group (Datum and Tid, "När
+  vill du ha maten?"); a time today less than an hour ahead is stopped at Tid,
+  and a server error with `field` (for example `catering_too_soon` on
+  `deliveryTime`) is shown and focused at that field.
+- Cleaning fee per bleck: "Ej rengjord utrustning (99 kr per bleck)" with what
+  a bleck is (`cleaningFeePerTray` setting); the cart and offer show
+  "Rengöringsavgift om utrustningen lämnas tillbaka orengjord: 3 bleck x
+  99 kr". Older offers with a fixed fee keep their plain line.
+- The offer page shows a Datum group with three separate blocks: Leverans,
+  Sista dag att signera, and Fakturan ska vara betald senast (company) or
+  Betalning (private, paid here when both have signed).
+- The customer signs first (`signOrder: 'customer_first'`): new status
+  `customer_signed` ("Du har signerat. Nu signerar restaurangen."), no sign,
+  change or pay buttons until the restaurant signs, then pay (private) or the
+  invoice (company). Older offers without `signOrder` keep the restaurant
+  first texts. An unknown status no longer breaks the headline
+  (`cateringApi.headline`, `HEADLINE`).
+- `cateringApi`: `splitPortions`, `errorField`, `exVat`, `dayText`,
+  `deliveryText`, `amountText`, `cleaningLabel`; new error texts
+  (`already_signed`, `offer_expired`, percent errors).
+- New stylesheet `catering.css` (in `styles.css`): `.catering-split`,
+  `.catering-switch`, `.catering-percent`, `.catering-split-left`,
+  `.catering-when`, `.catering-totals`, `.catering-sums`, `.catering-dates`.
+
 ## 0.7.2 (2026-11-29)
 
 - Real glass instead of frosted glass (owner 2026-11-29: no CSS blur

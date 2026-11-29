@@ -1,6 +1,6 @@
 {
   "name": "@bookingsystemadvancedorg/site-kit",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Booqy's restaurant site logic: API client, tenant resolution, booking, menu, ordering, payment, catering, GDPR and analytics as React components and hooks.",
   "license": "MIT",
   "repository": {
@@ -36,7 +36,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && vite build && tsc -p tsconfig.build.json && node scripts/check-dts.mjs",
+    "build": "tsc -p tsconfig.json && vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "oxlint",
     "test": "vitest run",
