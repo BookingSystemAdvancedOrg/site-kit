@@ -4,6 +4,23 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.8.1 (2026-11-29)
+
+- Catering offer page: after the guest signs (status customer_signed) it asks
+  again every 20 s while the tab is visible, and at once on focus or when the
+  tab becomes visible, so the restaurant's signature shows without a reload.
+- Signing dates: the guest's date comes from customerSignedAt (fallback
+  signedAt); once bound, "Signerad av restaurangen {date}" from
+  restaurantSignedAt. The waiting state says plainly that the restaurant signs next.
+- The shown offer version (offerVersion) is sent in the sign and accept
+  bodies; on 409 offer_changed the page reloads the request and tells the
+  guest to read the new version. From version 2 a line near the headline says the
+  restaurant changed the offer (only while the guest can still act on it).
+  All new fields are optional (old shapes work). A 400 "unsupported fields" about
+  offerVersion from an older API is retried once without the field, so the
+  release order with the application does not matter.
+- The waiting refresh sends one request at a time (focus and visibilitychange together).
+
 ## 0.8.0 (2026-11-29)
 
 - Catering never shows a price per dish or per guest (D4): not on the rows,
