@@ -4,6 +4,12 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.7.1 (2026-11-29)
+
+- The pointer is always the regular arrow: one `cursor: default !important` rule
+  last in `styles.css` and every other `cursor` declaration removed from the
+  components. Hover and press feedback on the elements is unchanged.
+
 ## 0.7.0 (2026-11-28)
 
 - Dish popup: `DishSheet` (new export) opens when a guest taps a dish, on the
