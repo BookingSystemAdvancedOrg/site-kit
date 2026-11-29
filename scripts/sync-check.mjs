@@ -17,6 +17,8 @@ const customer = process.argv[2] ?? join(root, '..', 'customer-front-end')
 const ALLOWED = new Set([
   // skips src/vendor when it looks for storage writers
   'shared/storageRegistry.test.ts',
+  // relative vendor path here (published .d.ts), @booqy/brand workspace dependency there
+  'glass.ts',
 ])
 
 // Brand files site-kit does not need (tests, static build, Python and email tokens).
