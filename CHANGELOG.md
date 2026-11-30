@@ -4,6 +4,20 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.8.2 (2026-11-30)
+
+- Flat buttons (owner 2026-11-30): no light, glow or soft shadow under any
+  button, and no lift on hover. Primary, secondary and ghost buttons, the
+  add (+) and party-size buttons, the checkout and mobile order bars, the
+  view toggle and segmented control, and the table pick controls (free tables
+  no longer glow, they pulse a crisp ring) now carry a solid or glass fill with
+  a crisp edge (1px hairline) only. Hover changes the fill, never the
+  shadow or position. Focus rings are unchanged. `@booqy/brand` styles
+  vendored to match (`--bq-shadow-pill` is `none`, glass controls have no
+  shadow). No class name or CSS variable removed. New guard test
+  `src/noButtonGlow.test.ts` fails on a soft shadow, drop-shadow or hover lift
+  on a button selector.
+
 ## 0.8.1 (2026-11-29)
 
 - Catering offer page: after the guest signs (status customer_signed) it asks
