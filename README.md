@@ -38,6 +38,17 @@ A fully custom design can skip the components and use the hooks
 (`useSite`, `useMenuList`, `useLocationInfo`, `useStickyCart`, `useTheme`)
 and the API namespaces (`bookingApi`, `orderApi`, `cateringApi`, ...).
 
+## Menu availability
+
+`useMenuList()` and `getPublicMenuWithCategories(locationId)` return only the
+dishes that can be ordered right now. With `{ includeUnavailable: true }` they
+return every active dish, those outside their hours with `availableNow: false`:
+show them, never offer to order them. Dishes and categories carry
+`availability` (same shape as `businessHours`, null = always);
+`availabilityLabels(availability)` prints it ("Mån-Fre 11:00-14:30").
+Categories may also have a `description`.
+`<Menu />` offers no ordering and always lists every active dish.
+
 ## Languages
 
 Guests can show the whole site in Swedish (default), English, Spanish, Arabic
