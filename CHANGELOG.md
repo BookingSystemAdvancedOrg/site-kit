@@ -22,6 +22,27 @@ CSS variable or class name a site styles) is a major version.
   minutes: reloading the offer page picks the signing up again instead of
   losing a signature made in the app.
 
+- Catering offer page: an error that comes after the page has loaded
+  (signing, the accept form, payment, offer changed) scrolls into view and
+  gets focus (`tabIndex=-1`), so a guest at the sign button sees it.
+- `bankIdMessage(hintCode, sameDevice, status?, launched?)`: every BankID
+  hintCode uses BankID's recommended user message word for word (new
+  export `BANKID_RFA`): `processing` RFA21, `userFace` RFA24, `userStepUp`
+  RFA25, `userSign` RFA9, `started` RFA15, `expiredTransaction` RFA8,
+  `certificateErr` RFA16, `startFailed` RFA17A/RFA17B, `userCancel` RFA6,
+  the failed identity codes RFA26-30. An unknown code is RFA21 while
+  pending and RFA22 when failed, never "Signera med BankID.".
+  `outstandingTransaction` is RFA13 once the guest has opened the app.
+- Phones: the page no longer navigates to app.bankid.com by itself after
+  Signera (iOS does not hand a script navigation to the app). "Öppna BankID"
+  is the main button, a real tap. New export `bankIdAppLink`: iOS sets
+  `redirect` back to the browser (Chrome `googlechrome://`, Firefox
+  `firefox://`, otherwise the offer page with `?signering=klar`), Android
+  and computers keep `redirect=null`.
+- Phones get "BankID på en annan enhet", which shows the QR code.
+- The BankID box has "Avbryt": it stops asking BankID and brings back the
+  offer actions (Godkänn utan BankID, Be om ändringar, Avböj).
+
 ## 0.9.1 (2026-12-06)
 
 - The special day with `closedIntervals` now means fully booked for online
