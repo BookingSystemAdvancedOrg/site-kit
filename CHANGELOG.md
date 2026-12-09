@@ -449,7 +449,7 @@ Fixes from the 2026-11-14 to 2026-11-17 guest site audits: failed fields get
 focus, Swedish fallback errors that say who acts (with the restaurant's
 phone), the late-cancel fee checkbox, the opening hours dialog focus, Stripe
 loads only at payment, storage names on the cookie page, catering errors per
-field (date, time, notes) and the Scrive signing "try again", the calendar
+field (date, time, notes) and the BankID signing "try again", the calendar
 next to its field and keyboard focus, form fields inside their cards at every
 width, 44 px tap targets and dishes that fit at 320 px, the checkout button
 above the footer on phones and tablets, and the status page keeping the
