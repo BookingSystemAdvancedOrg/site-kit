@@ -4,8 +4,14 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
-## Unreleased
+## 0.10.0 (2026-12-13)
 
+- Booking: times a closed period takes (the period itself and the booking
+  length before it, the API's `closedTimes`) are grey instead of red and
+  striped, still shown, `disabled` and `aria-disabled`, so Tab skips them.
+  A closed or fully booked day in the date row is grey and cannot be
+  chosen either (`.date-tile--closed`; the chosen day stays as it is); its
+  note is in the tile's title.
 - Catering BankID follows the API's signing rules: a sign answer
   `{status: 'complete', request}` (the guest's earlier order was signed in
   the app and is recorded now) shows the signed offer at once; 409
