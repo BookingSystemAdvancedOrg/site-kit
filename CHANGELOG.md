@@ -4,6 +4,32 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.11.0 (2026-12-14)
+
+- New export `todayHours(hours, specialDays, timeZone, now)`:
+  today's opening hours in the location's time zone, with the same rules as
+  `openStatus` (special days, fully booked days follow the schedule,
+  yesterday's overnight hours first as `00:00-02:00`). `openStatus` now uses
+  the same helpers.
+- The opening hours dialog and the welcome offer card close with a short
+  exit instead of vanishing: the dialog's receipt lifts and fades together
+  with its backdrop (180 ms, ease-in, `.opening-hours-modal-root--closing`),
+  the card sinks and fades (200 ms, `.offer-card--closing`, also when it
+  turns into the tab after a page change). While leaving they are `inert`
+  and take no taps; they are removed when the animation ends, at the latest
+  after 320 ms. The exit rules are `!important`, so a site's own entry
+  `animation` on the panel, the backdrop or the card (or `animation: none`
+  on a folded card) no longer stops the exit. A site that wants its own exit
+  writes it with `!important` and a more specific selector, for example
+  `.opening-hours-modal-root--closing .opening-hours-modal-panel.my-panel`
+  or `.offer-card.offer-card--closing`; a site rule that ends no animation
+  leaves the element still until the 320 ms fallback. Reopening during the
+  exit keeps them open where they are, without replaying the entry
+  (`.opening-hours-modal-root--resumed`, `.offer-card--resumed`), focus
+  returns to the opener at once, and with `prefers-reduced-motion: reduce`
+  they close at once. `DishSheet` is unchanged (its parents unmount it, so
+  an exit needs a new prop; later).
+
 ## 0.10.0 (2026-12-13)
 
 - Booking: times a closed period takes (the period itself and the booking
