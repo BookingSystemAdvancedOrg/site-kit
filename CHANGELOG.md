@@ -4,6 +4,11 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.11.1 (2026-12-15)
+
+- Catering request page: the Datum block (Leverans, Sista dag att signera, payment) is no longer
+  shown once the guest has declined or the restaurant has cancelled; there is no deadline to keep.
+
 ## 0.11.0 (2026-12-14)
 
 - New export `todayHours(hours, specialDays, timeZone, now)`:
