@@ -4,6 +4,25 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.12.0 (2026-12-16)
+
+Breaking for sites that style the removed classes or call the changed exports (the site-kit is
+0.x, so the breaking change is a minor bump).
+
+- Removed from `styles.css`: `.skeleton-pills`, `@keyframes shimmer`, `.confirmation-lede` and the
+  own look of `.offer-submit` (with its `::after` sheen). The welcome offer button now also carries
+  `btn-primary`, so a site's `.btn-primary` rules apply to it (disabled and busy now use the
+  `.btn-primary:disabled` fill instead of 0.7 opacity). The offer fields are 48 px like the button.
+- Changed exports: `orderApi.kronor` and `orderApi.clock` are replaced by the shared `formatOre`
+  (sv-SE `Intl`) and one `clock()` pinned to the restaurant time zone (Stockholm fallback), also for
+  the queue offer; `koApi.clock` and the `ordering_table_off` text are gone.
+- New shared `guestErrorPrelude`: booking, catering, order, event and gift card flows give the same
+  texts for timeout, lost connection and security check. Only a `TypeError` that looks like a failed
+  fetch (`fetch`, `network`, `load failed`) reads as a lost connection; other errors say "Något gick fel".
+- Queue page: asks before the guest leaves the queue, shows the restaurant phone when there is no
+  queue. Booking confirmation says each thing once and never prints an empty name.
+- The font default stays Archivo (`--font`, `paymentFonts.sansFamily`).
+
 ## 0.11.1 (2026-12-15)
 
 - Catering request page: the Datum block (Leverans, Sista dag att signera, payment) is no longer
