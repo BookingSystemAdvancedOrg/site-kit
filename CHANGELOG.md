@@ -22,6 +22,8 @@ Breaking for sites that style the removed classes or call the changed exports (t
 - Queue page: asks before the guest leaves the queue, shows the restaurant phone when there is no
   queue. Booking confirmation says each thing once and never prints an empty name.
 - The font default stays Archivo (`--font`, `paymentFonts.sansFamily`).
+- Manage booking page: `?steg=avboka` (before the `#token`, the guest SMS cancel link) opens straight on
+  the cancel question; it still asks "Ja, avboka" first, and the token stays in the hash.
 
 ## 0.11.1 (2026-12-15)
 
