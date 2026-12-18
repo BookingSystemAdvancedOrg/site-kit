@@ -4,6 +4,16 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.13.0 (2026-12-18)
+
+Breaking for sites that call `cateringApi.acceptOffer` or read `canAccept` (the site-kit is 0.x, so
+the breaking change is a minor bump).
+
+- Catering offers are accepted with BankID only (via Booqy): the "Godkänn utan BankID" button, its form,
+  `acceptOffer`, `AcceptInput`, `canAccept` and `allowSimpleAcceptance` are gone. Offers already
+  accepted without BankID still show "Godkänd av" and their signed copy. The sign text says
+  "Du signerar med BankID via Booqy".
+
 ## 0.12.0 (2026-12-16)
 
 Breaking for sites that style the removed classes or call the changed exports (the site-kit is
