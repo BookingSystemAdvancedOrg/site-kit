@@ -4,6 +4,40 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.14.0 (2026-12-23)
+
+Needs a backend that accepts `requestId`, `replacesOrderId` and `replacesOrderToken`: an older one
+refuses the new fields.
+
+- Resending a takeaway order, a catering request or a gift card purchase after a lost answer no longer
+  creates a second one: the same content keeps the same `requestId` (gift cards: `purchaseId`) until it
+  changes or the server definitely refuses. `orderApi.OrderRequest` and `cateringApi.RequestInput` gain
+  the optional `requestId`; a site with its own catering form sends one to get the same protection.
+- After "Ändra beställningen" the new order replaces the unpaid one (`replacesOrderId`,
+  `replacesOrderToken`), which frees its gift card and discount code. If that order turns out to be
+  paid, the guest is told so and gets a link to it.
+- `orderApi.createOrder` waits out 503 `order_in_progress` (an earlier attempt with the same `requestId` is
+  still running): the same call again after 2, 4 and 6 seconds, then a text that asks the guest to press
+  again. After 409 `changed_retry` the takeaway order is sent once more with a new `requestId`, never twice.
+  An answer with nothing left to pay goes to the status page.
+- Order status page: an order paid after its day (`paidLate`) no longer promises food. It says that the food
+  is not being prepared and that the guest should contact the restaurant for a refund. Once it is
+  refunded without being cancelled, the page says that the charged part goes back, never the order total: a
+  gift card's part returns only when the restaurant cancels.
+- New `ErrorBoundary` (inside a router): put it around each `Suspense`, so a page that cannot be fetched after
+  a new version shows a message and "Ladda om" instead of a blank site. It clears when the guest opens
+  another page and never reloads by itself. The kit's own slots (gift card field, queue link) use it with a
+  text of their own (`message`).
+- New export `useRequestId`, for a site with its own form that sends a `requestId`.
+- Gift card purchase: editing the amount, an address or the greeting makes a new purchase, and a payment
+  that fails with an exception shows an error instead of a spinner.
+- Each page has its own title ("Boka bord - <name>") and the site a meta description, from
+  `SiteProvider` inside a router. A site's own `<title>`, `document.title` or description wins.
+- Catering offer page: an answer that arrives after the page is closed no longer writes to the tab or
+  starts BankID polling.
+- Cookie page: the `aws-waf-token` entry now says the cookie is set when the site loads and renewed
+  while the page is open, not only when a form is sent.
+
 ## 0.13.0 (2026-12-18)
 
 Breaking for sites that call `cateringApi.acceptOffer` or read `canAccept` (the site-kit is 0.x, so
