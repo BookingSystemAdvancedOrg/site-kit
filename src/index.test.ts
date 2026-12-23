@@ -11,7 +11,7 @@ const COMPONENTS = [
   'BookingFlow', 'ManageBooking', 'OrderFlow', 'OrderStatus', 'CateringFlow', 'CateringRequest',
   'OfferCard', 'FloorPlan3D', 'FloorPlanSvg', 'GuaranteeStep',
   'PaymentTicket', 'PaymentPanel', 'AddToCalendar', 'Celebrate', 'DateInput', 'TimeInput',
-  'DateTimeInput', 'FlowSteps', 'Select', 'OpeningHoursModal', 'PhoneInput', 'PhoneLink', 'ThemeToggle',
+  'DateTimeInput', 'ErrorBoundary', 'FlowSteps', 'Select', 'OpeningHoursModal', 'PhoneInput', 'PhoneLink', 'ThemeToggle',
   'GuestDataNotice', 'MarketingConsent', 'PrivacyPolicy', 'CookiePolicy', 'BookingTermsPage', 'NoticeText',
   'LanguagePicker', 'LanguageProvider', 'Flag', 'MachineTranslationNote',
 ] as const
@@ -22,7 +22,7 @@ const FUNCTIONS = [
   'openStatus', 'todayHours', 'businessHoursToRows', 'availabilityLabels', 'formatPrice', 'menuImageUrl', 'groupByCategory',
   'bookingTerms', 'toE164', 'formatPhone', 'formatPhoneNational', 'phoneHref', 'buildIcs', 'googleCalendarUrl',
   'setTheme', 'currentTheme', 'trackPage', 'captureAttribution', 'paymentAppearance', 'stripeFor',
-  'useLanguage', 'useKeepTerms', 'isLang', 'currentLang', 'formatDate', 'formatTime', 'formatWeekday', 'formatNumber',
+  'useLanguage', 'useKeepTerms', 'useRequestId', 'isLang', 'currentLang', 'formatDate', 'formatTime', 'formatWeekday', 'formatNumber',
 ] as const
 
 describe('@bookingsystemadvancedorg/site-kit public API', () => {
