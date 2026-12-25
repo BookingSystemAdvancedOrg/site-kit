@@ -4,6 +4,25 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.16.0 (2026-12-26)
+
+- Order status: an order partly paid with a gift card shows what the gift card and the card paid, and a cancelled one says what goes back to each (`GuestOrder.giftCard`; an API without it keeps the old text).
+- A guest who comes back from Klarna or the bank with the browser's Back button is told that nothing was charged, on orders, gift cards and tickets, only after Stripe or the API has confirmed it. The cart stays; a gift card or ticket payment opens again (tickets while the seats are held).
+- Book a table: with no free times, the queue is offered only for today, while the restaurant is open or still opens.
+- After a paid Klarna or bank redirect, the next visit in the tab does not ask about that payment again.
+- `/ko` says that the restaurant is closed and when it opens, instead of that every table is taken. Closed for the day (or longer): a link to book instead of the queue.
+- The gift card, balance, queue and event pages use the site's own colours, corners and fonts: the `--bq-*` tokens follow `--accent`, `--surface`, `--r-*` and `--font`.
+- At least 44 px to tap on phones: dish names, gift card amounts, catering portions.
+- Table plan: a table's accessible name contains the text written on it (2D and 3D).
+- Book a table on a computer: the plan panel always fits the window with its legend, and its top no longer slides under the header after a time is chosen.
+- The chosen menu category and the 2D/3D choice are clear in dark mode.
+- A Swedish meta description per page. A site's own description still wins.
+- Pickup later the same day: "Hämtas" in the cart (`ordering.pickupTimes`, `pickupAt` on the order), also before
+  opening and while the kitchen has paused. A dish served at other times moves the time with it. An older backend
+  sends no times and everything is as before.
+- Book a table on a phone: six steps fit on the step rail, the chosen day is scrolled into view, and one message
+  (not two) is shown when a table is replaced.
+
 ## 0.15.1 (2026-12-25)
 
 - Own booking page: the bank's answer after 3-D Secure survives a render that React starts over (seen in Safari's
