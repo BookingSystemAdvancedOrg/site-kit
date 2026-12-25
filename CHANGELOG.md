@@ -4,6 +4,18 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.15.1 (2026-12-25)
+
+- Own booking page: the bank's answer after 3-D Secure survives a render that React starts over (seen in Safari's
+  engine), so a changed booking is confirmed instead of released.
+- Event tickets and gift cards: the payment step starts at its heading (what is bought, how long the seats are held).
+  It could end up under the site header when Stripe's form had loaded. `PaymentIntentForm` takes an optional `topRef`.
+- After paying on the gift card, ticket or order status page, the page shows the answer from its heading. It stayed
+  scrolled to the pay button, with "Tack för köpet!" or the order number above the screen.
+- Checkout and the privacy page no longer scroll sideways at 320 px, step ticks and the "BOKAD" stamp are readable in
+  dark mode, the "Ert bord" heading stays below the header, catering hints and fields have room, and phone numbers
+  never break across lines.
+
 ## 0.15.0 (2026-12-25)
 
 - Ordering: a dish opens in one sheet (`DishSheet`, now with `allergenLine` and `extra`) with its options, a
