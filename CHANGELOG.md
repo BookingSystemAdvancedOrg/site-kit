@@ -4,7 +4,7 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
-## Unreleased
+## 0.18.0 (2026-12-27)
 
 - Buttons: one system (`buttons.css`): pill shaped, 48 px on phones, 40 px on desktop, 36 px compact with a 44 px hit
   area; the primary is filled with the restaurant's colour (`--cta`, `--cta-on`, `--cta-hover`, `--cta-active`), the
