@@ -4,6 +4,16 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.18.0 (2026-12-27)
+
+- Buttons: one system (`buttons.css`): pill shaped, 48 px on phones, 40 px on desktop, 36 px compact with a 44 px hit
+  area; the primary is filled with the restaurant's colour (`--cta`, `--cta-on`, `--cta-hover`, `--cta-active`), the
+  secondary is tonal, press scales to 0.97.
+- Corners: `--r-sm` 10 px, `--r-md` 12 px, `--r-lg` 16 px, `--r-pill` 9999 px. The torn receipt edges are gone
+  (`--tooth-h` is 0).
+- Dark mode: warmer, clearer steps between page, card and control; the default accent is a lifted wine (#a8262e)
+  with white text. The selected choice in a segmented control reads in dark mode.
+
 ## 0.17.0 (2026-12-26)
 
 - Queue: the SMS link (`/ko#<token>`) works also when the restaurant takes no sign-ups from the website. A site must
