@@ -147,6 +147,10 @@ function check(form: Form, guests: number, minGuests: number, chosen: number, da
   else if (split.on && split.sum !== 100) fail('percent', `Procenten ska bli 100 tillsammans. Nu är det ${split.sum} %.`)
   if (!form.deliveryDate) fail('deliveryDate', `Välj ett datum mellan ${formatDate(dates.min)} och ${formatDate(dates.max)}.`)
   else if (dates.tooEarly) fail('deliveryDate', dates.tooEarly)
+  // Utan prisförslag finns ingen tidigaste dag att jämföra med: ett passerat datum stoppas ändå.
+  else if (form.deliveryDate < firstDate(0, now)) {
+    fail('deliveryDate', `Välj ett datum mellan ${formatDate(dates.min)} och ${formatDate(dates.max)}.`)
+  }
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(form.deliveryTime)) fail('deliveryTime', 'Välj en tid.')
   else if (form.deliveryDate === firstDate(0, now)) {
     const [h, m] = form.deliveryTime.split(':').map(Number)
@@ -282,7 +286,8 @@ export default function CateringPage() {
   const guests = Number(form.guests) || 0
   /** Syns direkt under Datum, utan att gästen först trycker på Skicka. */
   const tooEarly = quote?.earliestDate && form.deliveryDate && form.deliveryDate < quote.earliestDate
-    ? tooEarlyText(quote.earliestDate, guests) : null
+    // Prisförslagets antal gäster: det nya kan vara ändrat innan nästa förslag har kommit.
+    ? tooEarlyText(quote.earliestDate, quote.guests) : null
   const shown: Errors = tooEarly ? { ...errors, deliveryDate: tooEarly } : errors
   /** id, aria-invalid och aria-describedby för ett fält som kan vara fel. */
   const field = (key: keyof Form, hint?: string) => ({
@@ -827,7 +832,7 @@ export default function CateringPage() {
                 </div>
               </div>
               {quote?.earliestDate && !tooEarly && (
-                <p className="order-hint">{`Tidigast ${dayText(quote.earliestDate)} för ${guests} gäster.`}</p>
+                <p className="order-hint">{`Tidigast ${dayText(quote.earliestDate)} för ${quote.guests} gäster.`}</p>
               )}
             </fieldset>
             {settings.pickup && settings.delivery && (
