@@ -119,10 +119,6 @@
     --accent: var(--tenant-accent-dark, #a8262e);
     --accent-ink: var(--tenant-accent-ink-dark, #dcbcb7);
     --on-accent: var(--tenant-on-accent-dark, #fff);
-    /* Huvudknappen ljusare än bandet, så att den syns på kortet (3:1) utan kant. */
-    --cta: var(--tenant-accent-dark, #bf373f);
-    --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
-    --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
     --cta-edge: color-mix(in srgb, var(--accent) 70%, #fff);
     color-scheme: dark;
   }
@@ -144,11 +140,27 @@
   --accent: var(--tenant-accent-dark, #a8262e);
   --accent-ink: var(--tenant-accent-ink-dark, #dcbcb7);
   --on-accent: var(--tenant-on-accent-dark, #fff);
-  --cta: var(--tenant-accent-dark, #bf373f);
-  --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
-  --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
   --cta-edge: color-mix(in srgb, var(--accent) 70%, #fff);
   color-scheme: dark;
+}
+
+/* Mörkt läge: huvudknappen minst så ljus att den syns på kortet (3:1) utan
+   kant; bandet behåller sin färg. Räknas ur --accent, så att en sajts egen
+   accent följer med, och :where gör att en sajts egen --cta vinner. */
+@supports (color: oklch(from red max(l, 0.54) c h)) {
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme='light'])) {
+      --cta: oklch(from var(--accent) max(l, 0.54) c h);
+      --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
+      --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
+    }
+  }
+
+  :root:where([data-theme='dark']) {
+    --cta: oklch(from var(--accent) max(l, 0.54) c h);
+    --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
+    --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
+  }
 }
 
 /* Sidorna med @booqy/brand-delar (presentkort, saldo, kö, evenemang) läser
