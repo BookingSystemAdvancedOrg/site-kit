@@ -4,6 +4,11 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.18.2 (2027-01-02)
+
+- Tickets: on a ticket the guest received as a gift (`gifted` in the ticket view), "Sälj vidare", the pending listing
+  and the sold text say that the money goes back to the person who bought the ticket, not to the seller.
+
 ## 0.18.1 (2027-01-02)
 
 - Catering: a delivery date the guest chose is no longer moved when the number of guests needs a later day. The date
