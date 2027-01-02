@@ -119,6 +119,10 @@
     --accent: var(--tenant-accent-dark, #a8262e);
     --accent-ink: var(--tenant-accent-ink-dark, #dcbcb7);
     --on-accent: var(--tenant-on-accent-dark, #fff);
+    /* Huvudknappen ljusare än bandet, så att den syns på kortet (3:1) utan kant. */
+    --cta: var(--tenant-accent-dark, #bf373f);
+    --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
+    --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
     --cta-edge: color-mix(in srgb, var(--accent) 70%, #fff);
     color-scheme: dark;
   }
@@ -140,6 +144,9 @@
   --accent: var(--tenant-accent-dark, #a8262e);
   --accent-ink: var(--tenant-accent-ink-dark, #dcbcb7);
   --on-accent: var(--tenant-on-accent-dark, #fff);
+  --cta: var(--tenant-accent-dark, #bf373f);
+  --cta-hover: color-mix(in srgb, var(--cta) 86%, #000);
+  --cta-active: color-mix(in srgb, var(--cta) 76%, #000);
   --cta-edge: color-mix(in srgb, var(--accent) 70%, #fff);
   color-scheme: dark;
 }

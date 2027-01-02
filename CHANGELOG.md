@@ -4,6 +4,15 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.18.3 (2027-01-02)
+
+- Quiet buttons (`.btn-secondary`, `.btn.ghost`, `.btn.small`, for example catering's "Välj") have a clearer fill.
+- Dark mode: the default primary button is filled with #bf373f (was #a8262e), so pay buttons stand out from the card.
+  The accent elsewhere and a restaurant's own colour are unchanged.
+- The menu and its dish sheet say "från" for a dish with choices, as the order page does.
+- Catering from 561 px: the dish picture is to the left of the text.
+- The gift card amounts have a visible track in light mode; "Lämna kön" is left aligned.
+
 ## 0.18.2 (2027-01-02)
 
 - Tickets: on a ticket the guest received as a gift (`gifted` in the ticket view), "Sälj vidare", the pending listing

@@ -61,4 +61,36 @@ describe('kit look', () => {
       expect(rules(world, s), s).not.toMatch(/--ink-red/)
     }
   })
+
+  it('shows a quiet button by its fill, without an edge', () => {
+    const quiet = rules(css('./buttons.css'), '.btn-secondary')
+    expect(quiet).toMatch(/background: color-mix\(in srgb, var\(--ink\) 14%, var\(--surface\)\)/)
+    expect(quiet).not.toMatch(/border: 1|box-shadow/)
+  })
+
+  it('keeps the default dark button at 3:1 against the card and its white label at 4.5:1', () => {
+    const theme = css('./theme.css')
+    const lum = (hex: string) =>
+      [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+    const ratio = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)
+    const fills = [...theme.matchAll(/--cta: var\(--tenant-accent-dark, (#[0-9a-f]{6})\)/g)].map((m) => m[1])
+    expect(fills).toHaveLength(2)
+    for (const fill of fills) {
+      expect(ratio(fill, '#221a1b')).toBeGreaterThanOrEqual(3)
+      expect(ratio(fill, '#ffffff')).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('puts the catering picture left of the dish, not beside "Välj"', () => {
+    expect(rules(css('./components.css'), '.catering-dishes .dish > .plate')).toMatch(/grid-column: 1;\s*grid-row: 1;/)
+  })
+
+  it('gives the gift card amounts a visible track and starts "Lämna kön" at the text', () => {
+    const track = ".presentkort-page .bq-bar--tab[data-bq-glide='track']"
+    expect(rules(css('../features/presentkort/presentkort.css'), track)).toMatch(/background: color-mix/)
+    expect(rules(css('../features/ko/ko.css'), '.ko-page > .bq-bar--action')).toMatch(/justify-content: flex-start/)
+  })
 })
