@@ -4,6 +4,12 @@ All notable changes to `@bookingsystemadvancedorg/site-kit`. Semver: removing or
 anything exported from `index.ts`, `testing.ts` or `styles.css` (including a
 CSS variable or class name a site styles) is a major version.
 
+## 0.18.1 (2027-01-02)
+
+- Catering: a delivery date the guest chose is no longer moved when the number of guests needs a later day. The date
+  stays, the Datum field names the earliest day and the number of guests, and the request is not sent until the date
+  is changed. Only the prefilled date still moves by itself.
+
 ## 0.18.0 (2026-12-27)
 
 - Buttons: one system (`buttons.css`): pill shaped, 48 px on phones, 40 px on desktop, 36 px compact with a 44 px hit
